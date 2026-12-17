@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  --ink: #1c1917;
+  --cream: #fff1d8;
+  --gold: #ffba39;
+  --muted: #d3c7b9;
+  --line: #453e37;
+  background: var(--ink);
+  color: var(--cream);
+  font: 17px/1.55 "Nunito Sans", system-ui, sans-serif;
+  scroll-padding-top: 20px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+.shell { width: min(1080px, 90%); margin: auto }
+a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px }
+a:hover, .email, .store-link, h1 span { color: var(--gold) }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.skip { position: absolute; top: -100px; background: var(--ink); padding: 10px; z-index: 2 }
+.skip:focus { top: 0 }
+svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+img { display: block; width: 100%; height: auto }
+.site-header, nav, .section-heading, .footer, .contact {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.site-header { min-height: 86px; border-bottom: 1px solid var(--line) }
+.brand { width: 133px }
+.brand-logo { width: 100%; height: auto; fill: initial; stroke: none; overflow: visible }
+.logo-mascot { transform-box: fill-box; transform-origin: 50% 62% }
+nav, .button, .store-link, .email { font-weight: 700 }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 48px 0 64px }
+h1, h2, h3 { font: 700 36px/1.15 Rubik, "Trebuchet MS", sans-serif; letter-spacing: -.03em }
+h1 { font-size: clamp(52px, 6.7vw, 88px); line-height: 1.02 }
+h1 span { display: block }
+p, .text-link, .footer { color: var(--muted) }
+.hero p { max-width: 410px; margin: 22px 0 28px; font-size: 19px; text-wrap: pretty }
+.button { background: var(--gold); color: var(--ink); padding: 14px 24px; border-radius: 30px; gap: 20px }
+.button:hover { background: #ffd17a; color: var(--ink) }
+.hero-art {
+  position: relative; isolation: isolate; width: min(100%, 470px); aspect-ratio: 47/42; justify-self: center;
+  background: radial-gradient(circle, #ffbb3824, transparent 70%);
+}
+.hero-art img { position: absolute; inset: 0; height: 100%; object-fit: contain }
+.hero-art::before {
+  content: ""; position: absolute; inset: 12% 5%; z-index: -1;
+  background: radial-gradient(#ffca682e 1.4px, transparent 1.6px) center / 18px 18px;
+  border-radius: 50%; transform: rotate(-12deg);
+}
+.hero-art i {
+  position: absolute; width: 6%; aspect-ratio: 1;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 60% 28%, 72% 40%, 100% 50%, 72% 60%, 60% 72%, 50% 100%, 40% 72%, 28% 60%, 0 50%, 28% 40%, 40% 28%);
+  left: 6%; top: 26%;
+}
+.hero-art i:nth-child(2) { left: 81%; top: 10%; background: var(--cream); width: 5% }
+.hero-art i:nth-child(3) { left: 90%; top: 55%; background: #afc6f8 }
+.section-heading { margin-bottom: 22px }
+.text-link, .footer { font-size: 15px }
+.game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px }
+.game, .game-copy { display: flex; flex-direction: column }
+.game-art {
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 2;
+  justify-content: center; border-radius: 22px; container-type: inline-size;
+  background: linear-gradient(125deg,#4359ed,#78b3ff 55%,#6562ee);
+}
+.game-art::before, .game-art::after {
+  position: absolute; content: "9"; left: 10%; top: 14%; color: white;
+  font: 700 8cqw/1 Rubik, sans-serif; transform: rotate(12deg);
+}
+.game-art::after { content: "3"; inset: auto 11% 14% auto; transform: rotate(-12deg) }
+.board {
+  display: block; position: relative; overflow: hidden; width: 40%; aspect-ratio: 1;
+  transform: rotate(-7deg); border-radius: 2cqw; border: 1.4cqw solid white;
+  box-shadow: 0 2cqw 4cqw #10183645;
+}
+.board img { position: absolute; width: 141%; left: -20.5%; top: -85.8% }
+.game + .game .game-art { background: radial-gradient(ellipse at 60% 30%, #263565, #0d142c 85%) }
+.game + .game .board { transform: rotate(7deg); border: none; border-radius: 3cqw }
+.game + .game .board img { width: 172%; left: -36%; top: -161.5% }
+.game + .game .game-art::before { content: "×"; color: #ffad37; font: 400 13cqw/.8 Arial; text-shadow: 0 0 4cqw #ffad3766 }
+.game + .game .game-art::after { content: ""; width: 8%; aspect-ratio: 1; border-radius: 50%; border: 1cqw solid #69c9ff; box-shadow: 0 0 4cqw #69c9ff55 }
+.game-copy { align-items: flex-start; flex: 1; padding: 22px 0 0 }
+.category { color: #b6ccff; font-size: 14px; font-weight: 700 }
+.game:nth-child(2) .category { color: #ffcb74 }
+h3 { font-size: 30px; margin: 5px 0 12px }
+.game-copy p:not(.category) { max-width: 46ch; margin-bottom: 10px }
+.store-link { margin-top: auto }
+.store-link:hover, .email:hover { text-decoration: underline; text-underline-offset: 5px }
+.contact { margin: 58px 0 22px; background: #2b2621; border-radius: 22px; padding: 32px 4% }
+.contact h2 { font-size: 30px }
+.contact p { margin: 10px 0; max-width: 54ch }
+.contact img { width: 126px }
+.email { font-size: 21px }
+.footer { padding: 0 0 22px }
+.footer span { margin-right: auto }
+@media (max-width: 720px) {
+  .site-header { min-height: 70px }
+  .brand { width: 102px }
+  nav, .footer, .section-heading { gap: 12px; font-size: 14px }
+  .hero, .game-grid { grid-template-columns: 1fr; gap: 30px }
+  .hero { text-align: center; padding: 36px 0 }
+  h1 { font-size: clamp(46px, 12vw, 66px) }
+  .hero p { margin: 16px auto 20px; font-size: 17px }
+  .hero-art { width: min(100%, 330px) }
+  h2, h3 { font-size: 27px }
+  .section-heading { margin-bottom: 12px }
+  .game-copy { padding-top: 16px }
+  .contact { padding: 22px 16px; margin-top: 36px }
+  .contact img { display: none }
+  .email { font-size: 16px }
+  .footer, .site-header, .section-heading { flex-wrap: wrap; gap: 6px 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .logo-mascot { transition: transform .25s ease }
+  .brand:is(:hover, :focus-visible) .logo-mascot { transform: rotate(-11deg) scale(1.045) }
+  .hero-art::before { animation: drift 9s ease-in-out infinite alternate }
+  .hero-art i { animation: glimmer 3.6s ease-in-out infinite alternate }
+  .hero-art i:nth-child(2) { animation-delay: -2s }
+  .hero-art i:nth-child(3) { animation-delay: -4s }
+  .board { transition: scale .25s }
+  .game-art:hover .board { scale: 1.04 }
+}
+@keyframes drift { to { transform: translate(1.5%, -2%) rotate(-9deg) } }
+@keyframes glimmer {
+  from { opacity: .7; transform: scale(.88) }
+  to { transform: translateY(-12%) rotate(9deg) scale(1.06) }
+}
